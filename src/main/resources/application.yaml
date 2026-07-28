@@ -1,0 +1,36 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: chatbot-bo
+  jpa:
+    show-sql: false
+    properties.hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+    generate-ddl: false
+    hibernate:
+      ddl-auto: validate
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${POSTGRES_URL:localhost:5432}/rmix_db
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+
+camunda:
+  client:
+    mode: self-managed # Указываем, что движок запущен локально
+    auth:
+      method: none      # Для локальной разработки аутентификация не требуется
+    grpc-address: http://localhost:26500 # Адрес для gRPC-коммуникации
+    rest-address: http://localhost:8081
+    prefer-rest-over-grpc: false # Адрес для REST API
+
+telegrambots:
+  bot-token: ${BOT_TOKEN}
+  adminPassword: ${ADMIN_PASSWORD}
+  isBotEnabled: ${BOT_ENABLED:true}
+
